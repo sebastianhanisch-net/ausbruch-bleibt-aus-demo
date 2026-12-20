@@ -42,9 +42,20 @@ st.markdown(
 Bei einer Ansteckungszahl **R0 > 1** sagt sie eine **positive Endgröße** voraus, also einen Ausbruch (ob er die gewählte Schwelle θ erreicht, hängt bei R0 nahe 1 an θ, Experiment 4). Einzelne Läufe haben aber einen Zufall, und in einem Teil von ihnen **bleibt der Ausbruch aus**:
 die ersten Angesteckten geben die Krankheit nicht weiter. Wie groß dieser Teil ist, hängt an Dingen, die die Gleichung nicht kennt: **der Dauer der Ansteckung**, **der Zahl der Anfangsinfizierten**,
 **der Größe N** und **der Festlegung, was „Ausbruch“ heißt**. Die Experimente unten zeigen das an einem Modell (keine Aussage über reale Seuchen); das **🔬 Experiment 1** ist zugleich die Primäransicht.
-Weitere Abschnitte: **🚧 Wo die Annahmen enden**, **⚠️ Annahmen, Grenzen und bekannte Probleme** und der Expander **📐 Mathematische Formulierung**.
+Wer zuerst ohne Fachbegriffe lesen will, öffnet **💬 In einfachen Worten**. Weitere Abschnitte: **🚧 Wo die Annahmen enden**, **⚠️ Annahmen, Grenzen und bekannte Probleme** und der Expander **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/ausbruch-bleibt-aus-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Stellen Sie sich vor, ein einziger Betrieb in einem großen Verbund ist angesteckt. Im Mittel steckt jeder Angesteckte mehr als einen weiteren an. Eine Gleichung für den Mittelwert sagt dann einen großen Ausbruch voraus. Sie kennt aber keinen Zufall. Im einzelnen Durchlauf kann der erste Angesteckte wieder genesen sein, bevor er jemanden angesteckt hat, und der Ausbruch bleibt ganz aus. Die Demo rechnet aus, wie oft das geschieht, ohne zu würfeln, und prüft es mit Läufen nach. Sie zeigt auch, dass es von der Dauer der Ansteckung abhängt: Ist sie für alle gleich lang, bleibt der Ausbruch seltener aus als bei exponentiell verteilter Dauer, also vielen kurzen und wenigen langen Dauern. Es ist ein Modell mit erfundenen Zahlen, keine Aussage über reale Seuchen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/ausbruch-bleibt-aus-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 
 with st.expander("So funktioniert das Modell", expanded=True):
     st.markdown(
@@ -226,6 +237,7 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/ausbruch-bleibt-aus-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind $N$, $I_0$, $R_0$, die Dauer der Ansteckung und eine Ausbruchsschwelle $\theta$; gesucht sind die Verteilung der Endgröße und der Anteil der Läufe, in denen der Ausbruch ausbleibt.
@@ -241,6 +253,12 @@ with st.expander("📐 Mathematische Formulierung"):
 | $\nu$, $k$ | Ansteckungskraft, gamma-verteilt mit Mittel 1 und Form $k$ (klein = ungleich) |
 | $z_\alpha$, $z_\beta$ | Quantile der Normalverteilung für Test und Güte |
 
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/ausbruch-bleibt-aus-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
+    st.markdown(
+        r"""
 **Gleichung für den Mittelwert** (Endgröße als Anteil, Anfangsanteil $I_0/N$):
 $$z = 1 - \left(1 - \tfrac{I_0}{N}\right) e^{-R_0 z},$$
 sie hat für $R_0 > 1$ eine Lösung $z > 0$ (eine positive Endgröße; ob sie die Schwelle $\theta N$ erreicht, hängt bei $R_0$ nahe 1 an $\theta$) und kennt weder die Dauer noch den Zufall.
