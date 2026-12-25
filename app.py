@@ -258,8 +258,8 @@ $G(s) = \int_0^\infty e^{-t} \left(1 + t R_0 (1-s)/k\right)^{-k} dt$ (eigene Her
 
 **Läufezahl.** Zwei Anteile $p_1, p_2$ mit je $n$ Läufen, Test $|z| > z_\alpha$ mit gepoolter Varianz; Güte $1 - \beta$ bei $n = \left(\dfrac{z_\alpha \sqrt{2 \bar p (1 - \bar p)} + z_\beta \sqrt{p_1 (1-p_1) + p_2 (1-p_2)}}{|p_1 - p_2|}\right)^2$.
 
-**Literatur** (Lesestufe: S = Suchtreffer oder Bibliographieseite, K = Kurzfassung, G = Gedächtnis; vor Veröffentlichung jeweils am Original prüfen): Whittle (1955, Biometrika 42; S) und Ball (1983, J. Appl. Prob. 20; S) zur Wahrscheinlichkeit einer großen Epidemie;
-Lloyd-Smith, Schreiber, Kopp und Getz (2005, Nature 438, 355–359; S) zur negativ binomialen Nachkommenzahl; Britton und Pardoux (2019, Lecture Notes in Mathematics 2255, Springer; K); Sellke (1983) zur Konstruktion (G).
+**Literatur:** Britton und Pardoux, *Stochastic epidemics in a homogeneous community* ([arXiv 1808.05350](https://arxiv.org/abs/1808.05350), Teil I von Lecture Notes in Mathematics 2255, Springer 2019): Verzweigungsnäherung (Abschnitt 1.2), Dreieckssystem (Satz 3.1.2, dort mit Verweis auf Ball 1986)
+und Sellke-Konstruktion (Abschnitt 3.2, nach Sellke 1983). Lloyd-Smith, Schreiber, Kopp und Getz (2005, *Nature* 438, 355–359): negativ binomiale Nachkommenzahl bei gamma-verteilter erwarteter Nachkommenzahl. Ball 1986 und Sellke 1983 sind nur nach Britton und Pardoux zitiert, nicht selbst gelesen.
         """
     )
 

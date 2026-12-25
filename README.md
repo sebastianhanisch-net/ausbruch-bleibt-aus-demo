@@ -27,7 +27,7 @@ Ein **Ausbruch** ist eine Endgröße von mindestens θ · N (Regler „Ausbruch 
 
 Die Gleichung für den Mittelwert lautet z = 1 − (1 − I0/N) · exp(−R0 · z), z ist die Endgröße als Anteil von N. Sie kennt weder die Dauer noch den Zufall.
 Der Grenzwert N → ∞ kommt aus dem Verzweigungsprozess der ersten Angesteckten: bei exponentieller Dauer und gleich ansteckenden Agenten ist die Kinderzahl geometrisch und q = 1/R0, bei fester Dauer Poisson und q löst q = exp(R0 (q − 1));
-mit Gamma-Kraft ist es bei fester Dauer negativ binomial, bei exponentieller Dauer gemischt-geometrisch (eigene Herleitung, Lesestufe G); I0 Äste geben q^I0. Alle Formeln stehen im 📐-Expander der App.
+mit Gamma-Kraft ist es bei fester Dauer negativ binomial, bei exponentieller Dauer gemischt-geometrisch (eigene Herleitung); I0 Äste geben q^I0. Alle Formeln stehen im 📐-Expander der App.
 
 ## Methodik
 
@@ -36,8 +36,9 @@ mit Gamma-Kraft ist es bei fester Dauer negativ binomial, bei exponentieller Dau
 - **Grenzwert:** Fixpunkt der erzeugenden Funktion, bei Gamma-Kraft mit Gauß-Legendre-Quadratur.
 - **Läufezahl:** Zwei-Stichproben-z-Test mit |z| > 3; Güte in Normalnäherung (live) und durch exakte Aufzählung der Binomialzahlen (live bis 2000 Läufe, sonst eingefroren).
 - **Rechenbudget:** N × Läufe ≤ 3·10⁶, bei Gamma-Kraft durch 7 geteilt; die Texte nennen die gerechnete Läufezahl.
-- **Literatur** (Lesestufe in Klammern: K Kurzfassung, S Suchtreffer oder Literaturverzeichnis, G Gedächtnis; **alle vor Veröffentlichung am Original prüfen**): Whittle (1955, Biometrika 42; S) und Ball (1983, Journal of Applied Probability 20; S) zur Wahrscheinlichkeit einer großen Epidemie und zum Dreieckssystem;
-  Lloyd-Smith, Schreiber, Kopp und Getz (2005, Nature 438, 355–359; S) zur negativ binomialen Kinderzahl bei Poisson-Ansteckungen je Agent, also fester Dauer; Britton und Pardoux (2019, Lecture Notes in Mathematics 2255, Springer; K) zum Überblick; Sellke (1983; G) zur Konstruktion.
+- **Literatur:** Britton und Pardoux, *Stochastic epidemics in a homogeneous community* ([arXiv 1808.05350](https://arxiv.org/abs/1808.05350); Teil I des Bandes *Stochastic Epidemic Models with Inference*, Lecture Notes in Mathematics 2255, Springer 2019): Verzweigungsnäherung des Anfangs (Abschnitt 1.2), Rekursion für die exakte Endgröße (Satz 3.1.2, dort mit Verweis auf Ball 1986) und Sellke-Konstruktion (Abschnitt 3.2, nach Sellke 1983).
+  Lloyd-Smith, Schreiber, Kopp und Getz (2005, *Nature* 438, 355–359, [Volltext](https://pmc.ncbi.nlm.nih.gov/articles/PMC7094981/)): eine gamma-verteilte erwartete Nachkommenzahl gibt eine negativ binomiale Kinderzahl (mit k = 1 geometrisch, mit k → ∞ Poisson). In der Demo ist das der Fall fester Dauer.
+  Ball 1986 und Sellke 1983 sind nur nach Britton und Pardoux zitiert, nicht selbst gelesen.
 - **Eingefroren** (`abb_tabellen.json`, Erzeuger `tools/abb_make_tables.py`, Prüfung mit `--check`) ist, was live zu lange dauert.
 
 ## Befunde (gemessen, keine Behauptungen)
@@ -72,7 +73,7 @@ Alle Zahlen: Modell dieser Demo, θ = 10 % von N, Dauer exponentiell und gleich 
 - Der Abstand des exakten Anteils zum Grenzwert nimmt mit N nicht monoton ab (R0 = 2, I0 = 1: bei N = 50 liegt der exakte Wert unter, ab N = 100 über dem Grenzwert); die Ursache ist nicht untersucht.
 - Das Rechenbudget (N × Läufe ≤ 3·10⁶) ist eine Annahme über die Cloud (lokale Wanduhr mal 3 bis 5), nicht dort gemessen.
 - Die Simulationszahlen der eingefrorenen Tabellen sind einzelne Messreihen mit Standardfehler; Läufe sind Zufall.
-- Der Rechenweg des Dreieckssystems für feste Dauer stützt sich auf Ball (1983) nach Suchtreffern, die Sätze sind nicht im Original gelesen (ob das Dreieckssystem aus diesem Aufsatz stammt oder aus einer anderen Arbeit von Ball, ist am Original zu prüfen); die Rechnung selbst ist gegen die Reed-Frost-Kette und die Graphenaufzählung geprüft, nicht gegen den Satz. Die gemischt-geometrische Zahl ist eigene Herleitung (Lesestufe G), mit Quadratur, `scipy.integrate.quad` und dem Exponentialintegral bestätigt.
+- Das Dreieckssystem für feste Dauer ist die Rekursion aus Britton und Pardoux (Satz 3.1.2), hier für I0 Anfangsinfizierte geschrieben. Dort heißt sie ab etwa N = 40 numerisch instabil; die Demo rechnet deshalb mit 900 Dezimalstellen und prüft die Rechnung gegen die Reed-Frost-Kette und die Graphenaufzählung. Die gemischt-geometrische Zahl ist eigene Herleitung, mit Quadratur, `scipy.integrate.quad` und dem Exponentialintegral bestätigt.
 
 ## Verifikation
 

@@ -1,6 +1,6 @@
 """Orakel-Tests (DEMO-PLAYBOOK §12): jeder Kernbestandteil gegen einen anderen Rechenweg.
 
-* Zeilenrekursion (`abb_exakt`) gegen Pfadaufzählung in Brüchen und gegen das Dreieckssystem (Ball 1983, Dezimalzahlen, `tools/abb_make_tables.py`).
+* Zeilenrekursion (`abb_exakt`) gegen Pfadaufzählung in Brüchen und gegen das Dreieckssystem (Britton/Pardoux Satz 3.1.2, Dezimalzahlen, `tools/abb_make_tables.py`).
 * Dreieckssystem für feste Dauer gegen die Reed-Frost-Kette; Reed-Frost-Kette gegen die Aufzählung aller gerichteten Graphen (N = 3, 4).
 * Sellke-Simulation (`abb_sellke`, zählerbasierter Zufall) gegen die exakte Verteilung: Chi-Quadrat mit Bins ab I0; eine Statistik `nan` (0/0-Bin) zählt als Fehler.
 * Uhren-Simulation mit skalarem Zufall (zweite Umsetzung, ohne Sellke) gegen die exakte Verteilung.

@@ -6,7 +6,7 @@
 
 Teile:
   exp_n10000    exakte Verteilung der Endgröße, exponentielle Dauer, N = 10 000 (Zeilenrekursion mit scipy.signal.lfilter): R0 in {1,1; 1,2; 1,5; 2; 3; 5}, I0 in {1, 5}
-  fest_n1000    exakte Verteilung bei fester Dauer, N = 1000, fünf Zellen (Dreieckssystem aus der Laplace-Transformierten der Dauer, Ball 1983, mit 900 Dezimalstellen)
+  fest_n1000    exakte Verteilung bei fester Dauer, N = 1000, fünf Zellen (Dreieckssystem aus der Laplace-Transformierten der Dauer, Britton/Pardoux Satz 3.1.2 mit Verweis auf Ball 1986, mit 900 Dezimalstellen)
   guete         exakte Binomialgüte für k = 5 gegen k = unendlich (Grenzwerte N gegen unendlich), fünf (R0, I0)-Zellen, Läufe je Spalte nach N5_OPTIONEN
   endgroesse_k  Simulation: Endgröße im Ausbruch gegen die Gleichung je Form k (N = 1000 und N = 10 000)
   block_z       Simulation: z-Werte in Blöcken von n Läufen je Spalte, k = 5 gegen k = unendlich, N = 10 000, R0 = 1,5, I0 = 1
@@ -98,7 +98,7 @@ def teil_exp_n10000() -> dict:
 
 # ------------------------------------------------------------------ fest_n1000
 def ball_dreieck(N: int, R0: float, I0: int, dauer: str, stellen: int) -> list[float]:
-    """Exakte Verteilung der Endgröße über das Dreieckssystem (Ball 1983, Lesestufe G): Summe über k <= j von C(n - k, j - k) pi_k / psi(n - j)^(m + k) = C(n, j),
+    """Exakte Verteilung der Endgröße über das Dreieckssystem (Britton/Pardoux Satz 3.1.2, dort mit Verweis auf Ball 1986): Summe über k <= j von C(n - k, j - k) pi_k / psi(n - j)^(m + k) = C(n, j),
     n = N - I0, m = I0, psi(x) = 1/(1 + R0 x/N) (exp) bzw. exp(-R0 x/N) (fest); Dezimalzahlen mit `stellen` Stellen (die Differenzen löschen viele Stellen aus)."""
     getcontext().prec = stellen
     n, m = N - I0, I0
